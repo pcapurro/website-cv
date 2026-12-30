@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="{{langue}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.titre}}</title>
+<meta name="description" content="{{meta.description}}">
+<link rel="canonical" href="{{url}}">
+{{#alternatives}}<link rel="alternate" hreflang="{{code}}" href="{{adresse}}">
+{{/alternatives}}<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:title" content="{{meta.titre}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:image" content="{{site}}img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{meta.image_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1f1">
+<link rel="icon" href="{{base}}img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}css/style.css">
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0e0c0c'}catch{}</script>
+<noscript><style>.theme{display:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="piece" viewBox="0 0 100 100"><use href="#p-cavalier"/></symbol>
+  <symbol id="p-cavalier" class="choix" viewBox="0 0 100 100"><path d="M40 10l8 9c22 3 33 22 32 51H34c0-14 6-20 15-28-8 5-15 6-21 13l-7 3-8-9 14-25c3-7 8-10 11-11zM26 76h58v14H26z"/><circle class="creux" cx="37" cy="31" r="3.5"/></symbol>
+  <symbol id="p-pion" class="choix" viewBox="0 0 100 100"><circle cx="50" cy="25" r="15"/><path d="M36 44h28v6h-6c1 8 4 14 10 20H32c6-6 9-12 10-20h-6zM21 76h58v14H21z"/></symbol>
+  <symbol id="p-tour" class="choix" viewBox="0 0 100 100"><path d="M28 13h11v8h6v-8h10v8h6v-8h11v20l-7 7H35l-7-7zM36 45h28l5 25H31zM21 76h58v14H21z"/><path class="creux" d="M46 62v-6a4 4 0 0 1 8 0v6z"/></symbol>
+  <symbol id="p-fou" class="choix" viewBox="0 0 100 100"><circle cx="50" cy="13" r="5.5"/><path d="M50 20c11 8 17 16 17 25 0 5-2 9-5 12H38c-3-3-5-7-5-12 0-9 6-17 17-25zM37 61h26l6 9H31zM21 76h58v14H21z"/><path class="creux" d="M50.500 39.500l14-14 4.500 4.500-14 14z"/></symbol>
+  <symbol id="p-dame" class="choix" viewBox="0 0 100 100"><circle cx="19" cy="26" r="4.5"/><circle cx="34" cy="17" r="4.5"/><circle cx="50" cy="13" r="4.5"/><circle cx="66" cy="17" r="4.5"/><circle cx="81" cy="26" r="4.5"/><path d="M19 30l14 13 1-22 11 20 5-24 5 24 11-20 1 22 14-13-9 27H28zM30 61h40l4 9H26zM21 76h58v14H21z"/><circle class="creux" cx="50" cy="49" r="3.5"/></symbol>
+  <symbol id="p-roi" class="choix" viewBox="0 0 100 100"><path d="M46 7h8v7h7v8h-7v9h-8v-9h-7v-8h7zM50 38c4-7 12-10 19-7 8 3 11 11 8 18-1 3-3 6-5 8H28c-2-2-4-5-5-8-3-7 0-15 8-18 7-3 15 0 19 7zM30 61h40l4 9H26zM21 76h58v14H21z"/><circle class="creux" cx="50" cy="49" r="3.5"/></symbol>
+  <symbol id="i-suite" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-stages" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></symbol>
+  <symbol id="i-projets" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M10 12l-3 2.500 3 2.500M14 12l3 2.500-3 2.500"/></symbol>
+  <symbol id="i-profil" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 3.500-6 8-6s8 2 8 6"/></symbol>
+  <!--logos-->
+</svg>
+<script>
+// Une pièce d'échecs au hasard à chaque visite, jamais deux fois la même de suite. Sans JavaScript : le cavalier.
+// Le repère du menu, lui, change ensuite à chaque étape (voir site.js).
+{
+  let derniere = '';
+  try { derniere = localStorage.getItem('piece'); } catch {}
+  const possibles = [...document.querySelectorAll('.choix')].filter(s => s.id !== derniere && s.id !== 'p-pion'); // jamais le pion : il ne sort que dans le menu
+  const tiree = possibles[Math.floor(Math.random() * possibles.length)];
+  try { localStorage.setItem('piece', tiree.id); } catch {}
+  document.querySelector('#piece use').setAttribute('href', '#' + tiree.id);
+  document.querySelector('link[rel=icon]').href = 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>.creux{fill:#900}</style><path fill="#900" d="M0 0h100v100H0z"/><g fill="#fff">${tiree.innerHTML}</g></svg>`);
+}
+</script>
+<div class="fond" aria-hidden="true"></div>
+<a class="saut" href="#contenu">{{nav.aller}}</a>
+
+<header class="tete"><div class="page">
+  <a class="marque" href="#accueil"><svg aria-hidden="true"><use href="#piece"/></svg><span>{{accueil.nom}}</span></a>
+  <nav class="menu" aria-label="{{nav.label}}">
+    <span class="pion" aria-hidden="true" hidden><svg><use href="#piece"/></svg></span>
+    <ol>
+      <li><a href="#accueil"><span class="signe"><svg aria-hidden="true"><use href="#i-maison"/></svg></span><span class="nom">{{nav.accueil}}</span></a></li>
+      <li><a href="#experience"><span class="signe"><svg aria-hidden="true"><use href="#i-stages"/></svg></span><span class="nom">{{nav.experience}}</span></a></li>
+      <li><a href="#projets"><span class="signe"><svg aria-hidden="true"><use href="#i-projets"/></svg></span><span class="nom">{{nav.projets}}</span></a></li>
+      <li><a href="#profil"><span class="signe"><svg aria-hidden="true"><use href="#i-profil"/></svg></span><span class="nom">{{nav.profil}}</span></a></li>
+      <li><a href="#contact"><span class="signe"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="nom">{{nav.contact}}</span></a></li>
+    </ol>
+  </nav>
+  <button type="button" class="theme" aria-label="{{nav.theme}}" title="{{nav.theme}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+</div></header>
+
+<main id="contenu" class="page" tabindex="-1">
+<section class="etape" id="accueil" tabindex="-1">
+  <div class="affiche damier ouverture">
+    <div class="mots">
+      <h1>{{accueil.nom}}</h1>
+      <p class="metier">{{accueil.metier}}</p>
+      <div class="actions">
+        <a class="bouton blanc" href="#experience"><span>{{accueil.bouton_decouvrir}}</span><svg class="avance" aria-hidden="true"><use href="#i-suite"/></svg></a>
+        <a class="bouton trait" href="{{base}}cv/CV-Patrick-Capurro.pdf" target="_blank" rel="noopener"><span>{{contact.cv}}</span></a>
+        <a class="bouton trait" href="#contact"><span>{{accueil.lien_contact}}</span></a>
+      </div>
+    </div>
+    <div class="fenetres" role="img" aria-label="{{accueil.fenetres_alt}}"><div class="plan">
+      <img src="{{base}}img/dessin.webp" width="1512" height="813" alt="">
+      <img src="{{base}}img/echecs.webp" width="852" height="839" alt="">
+      <img src="{{base}}img/widgets-1.webp" width="412" height="203" alt="">
+    </div></div>
+  </div>
+</section>
+
+<section class="etape double" id="experience" tabindex="-1">
+  <div class="cote">
+    <h2>{{experience.titre}}</h2>
+    <nav class="liste" aria-label="{{nav.choix_experience}}">
+      {{#experience.postes}}<a href="#{{id}}">{{#logo}}<svg class="logo" aria-hidden="true"><use href="#l-{{.}}"/></svg>{{/logo}}{{#image}}<img src="{{base}}img/{{.}}" width="192" height="192" alt="">{{/image}}<span>{{court}}</span></a>
+      {{/experience.postes}}
+    </nav>
+  </div>
+  <div class="carte panneau">
+    {{#experience.postes}}<article class="vue poste" id="{{id}}">
+      <header>
+        <span class="plaque{{#image}} nue{{/image}}">{{#logo}}<svg class="logo" aria-hidden="true"><use href="#l-{{.}}"/></svg>{{/logo}}{{#image}}<img src="{{base}}img/{{.}}" width="192" height="192" alt="">{{/image}}</span>
+        <div><h3>{{nom}}</h3><p>{{cadre}}</p></div>
+        <ul class="details">{{#details}}<li>{{.}}</li>{{/details}}</ul>
+      </header>
+      <div class="recit">{{#textes}}<p>{{.}}</p>{{/textes}}</div>
+      <dl class="chaine">{{#parties}}<div><dt>{{nom}}</dt><dd>{{>technos}}</dd></div>{{/parties}}</dl>
+      {{#liens}}<p class="actions"><a class="bouton" href="{{essai}}"><span>{{experience.essayer}}</span><svg class="avance" aria-hidden="true"><use href="#i-suite"/></svg></a><a class="bouton trait" href="{{code}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{experience.voir_code}}</span></a></p>{{/liens}}
+    </article>
+    {{/experience.postes}}
+  </div>
+</section>
+
+<section class="etape" id="projets" tabindex="-1">
+  <div class="entete">
+    <h2>{{projets.titre}}</h2>
+    <nav class="genres" aria-label="{{nav.choix_genre}}"><a href="#personnels">{{projets.personnels}}</a><a href="#ecole">{{projets.academiques}}</a></nav>
+    <p class="intro" data-volet="personnels">{{projets.intro}}</p>
+    <p class="intro" data-volet="ecole">{{ecole.intro}}</p>
+  </div>
+  <div class="volet double" id="personnels">
+  <div class="cote">
+  <nav class="liste" aria-label="{{nav.choix_projet}}">
+    <a href="#echecs" aria-label="{{projets.echecs.court}}" title="{{projets.echecs.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_echecs"/></svg></a>
+    <a href="#dessin" aria-label="{{projets.dessin.court}}" title="{{projets.dessin.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_dessin"/></svg></a>
+    <a href="#widgets" aria-label="{{projets.widgets.court}}" title="{{projets.widgets.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_widgets"/></svg></a>
+    <a href="#serveur" aria-label="{{projets.serveur.court}}" title="{{projets.serveur.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_serveur"/></svg></a>
+    <a href="#reflexes" aria-label="{{projets.reflexes.court}}" title="{{projets.reflexes.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_reflexes"/></svg></a>
+    <a href="#demineur" aria-label="{{projets.demineur.court}}" title="{{projets.demineur.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_demineur"/></svg></a>
+    <a href="#gomoku" aria-label="{{projets.gomoku.court}}" title="{{projets.gomoku.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_gomoku"/></svg></a>
+    <a href="#pong" aria-label="{{projets.pong.court}}" title="{{projets.pong.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_pong"/></svg></a>
+    <a href="#snake" aria-label="{{projets.snake.court}}" title="{{projets.snake.court}}"><svg class="logo" aria-hidden="true"><use href="#l-projet_snake"/></svg></a>
+  </nav>
+  </div>
+  <div class="carte panneau catalogue">
+    <div class="bascule" role="group" aria-label="{{nav.bascule}}" hidden><button type="button" aria-pressed="true">{{nav.presentation}}</button><button type="button" aria-pressed="false">{{nav.details}}</button></div>
+    {{#projets.echecs}}<article class="vue projet" id="echecs">
+      <div class="scene"><img src="{{base}}img/echecs.webp" width="852" height="839" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/chess-game" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.echecs}}
+    {{#projets.dessin}}<article class="vue projet" id="dessin">
+      <div class="scene"><img src="{{base}}img/dessin.webp" width="1512" height="813" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/paint-software" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.dessin}}
+    {{#projets.widgets}}<article class="vue projet" id="widgets">
+      <div class="scene"><div class="pile"><img src="{{base}}img/widgets-3.webp" width="412" height="203" alt="{{alts.0}}"><img src="{{base}}img/widgets-1.webp" width="412" height="203" alt="{{alts.1}}"></div></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/sdl-cpp" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.widgets}}
+    {{#projets.serveur}}<article class="vue projet" id="serveur">
+      <div class="scene"><pre tabindex="0" role="region" aria-label="{{code_alt}}"><code><b>Server</b>  server(<i>42</i>, {<i>8080</i>, <i>443</i>}, <i>false</i>, <i>500</i>, <i>256</i>);
+
+<b>while</b> (<i>true</i>)
+{
+    server.routine();
+
+    clients = server.getClients();
+
+    <b>for</b> (<b>const auto</b>&amp; client : clients)
+    {
+        clientMessages =
+            server.getClientMessages(client);
+        <s>// ...</s>
+    }
+}</code></pre></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/cpp-server" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.serveur}}
+    {{#projets.reflexes}}<article class="vue projet" id="reflexes">
+      <div class="scene"><img src="{{base}}img/reflexes.webp" width="812" height="833" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/reflex-game" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.reflexes}}
+    {{#projets.demineur}}<article class="vue projet" id="demineur">
+      <div class="scene"><img src="{{base}}img/demineur.webp" width="714" height="793" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/minesweeper" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.demineur}}
+    {{#projets.gomoku}}<article class="vue projet" id="gomoku">
+      <div class="scene"><img src="{{base}}img/gomoku.svg" width="884" height="884" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/gomoku-game" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.gomoku}}
+    {{#projets.pong}}<article class="vue projet" id="pong">
+      <div class="scene"><img src="{{base}}img/pong.webp" width="1166" height="772" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/metal-gear-pong" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.pong}}
+    {{#projets.snake}}<article class="vue projet" id="snake">
+      <div class="scene"><img src="{{base}}img/snake.webp" width="882" height="709" alt="{{alt}}"></div>
+      <div class="texte">
+        <h3>{{nom}}</h3>
+        <div class="infos">{{>technos}}<span class="duree">{{duree}}</span></div>
+        <p class="chapo">{{intro}}</p>
+        <ul class="points">{{#points}}<li>{{.}}</li>{{/points}}</ul>
+        <p class="actions"><a class="bouton trait" href="https://github.com/pcapurro/snake-game" aria-label="{{projets.code}}, {{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{projets.code}}</span></a></p>
+      </div>
+    </article>{{/projets.snake}}
+  </div>
+  </div>
+  <div class="volet double" id="ecole">
+  <div class="cote">
+    <nav class="liste" aria-label="{{nav.choix_domaine}}">
+      {{#ecole.groupes}}<a href="#{{id}}" aria-label="{{nom}}" title="{{nom}}"><svg class="logo" aria-hidden="true"><use href="#l-domaine_{{id}}"/></svg></a>
+      {{/ecole.groupes}}
+    </nav>
+  </div>
+  <div class="carte panneau">
+    {{#ecole.groupes}}<div class="vue domaine" id="{{id}}">
+      <h3>{{nom}}</h3>
+      <ul>{{#projets}}<li><svg class="logo" aria-hidden="true"><use href="#l-academique_{{icone}}"/></svg><p class="titre"><strong>{{nom}}</strong> <span class="doux">{{#equipe}}{{.}}, {{/equipe}}{{duree}}</span></p><p>{{texte}}</p>{{>technos}}</li>{{/projets}}</ul>
+    </div>
+    {{/ecole.groupes}}
+  </div>
+  </div>
+</section>
+
+<section class="etape profil" id="profil" tabindex="-1">
+  <h2 class="cache">{{profil.titre}}</h2>
+  <div class="carte competences" id="competences">
+    <h3>{{profil.competences}}</h3>
+    <div class="groupes">{{#profil.competences_groupes}}<h4>{{nom}}</h4><ul class="puces">{{#competences_phares}}<li class="phare"><svg class="logo" aria-hidden="true"><use href="#l-{{logo}}"/></svg>{{nom}}</li>{{/competences_phares}}{{#competences_liste}}<li><svg class="logo" aria-hidden="true"><use href="#l-{{logo}}"/></svg>{{nom}}</li>{{/competences_liste}}</ul>{{/profil.competences_groupes}}</div>
+  </div>
+  <div class="carte formation" id="formation">
+    <h3>{{profil.formation}}</h3>
+    <ol>{{#profil.parcours}}<li><p class="dates">{{dates}}</p><p class="titre">{{nom}}</p>{{#texte}}<p class="doux">{{.}}</p>{{/texte}}<ul>{{#diplomes}}<li><strong>{{niveau}}</strong><a href="{{lien}}">{{nom}}</a></li>{{/diplomes}}</ul></li>{{/profil.parcours}}</ol>
+  </div>
+  <div class="carte langues-parlees" id="langues">
+    <h3>{{profil.langues}}</h3>
+    <ul>{{#profil.langues_liste}}<li><strong>{{nom}}</strong><span class="doux">{{niveau}}</span></li>{{/profil.langues_liste}}</ul>
+  </div>
+  <div class="carte interets">
+    <h3>{{profil.interets}}</h3>
+    <ul>{{#profil.interets_liste}}<li><svg class="logo" aria-hidden="true"><use href="#l-{{logo}}"/></svg><strong>{{nom}}</strong></li>{{/profil.interets_liste}}</ul>
+  </div>
+</section>
+
+<section class="etape" id="contact" tabindex="-1">
+  <div class="contact">
+    <div class="affiche damier">
+      <h2>{{contact.titre}}</h2>
+      <p class="metier">{{contact.intro}}</p>
+      <div class="actions">
+        <a class="bouton blanc" href="mailto:patrick.capurro.dev@gmail.com"><svg class="saute" aria-hidden="true"><use href="#i-mail"/></svg><span>patrick.capurro.dev@gmail.com</span></a>
+        <button type="button" class="bouton trait" id="copier" data-ok="{{contact.copie}}" aria-live="polite" hidden>{{contact.copier}}</button>
+      </div>
+      <svg class="grande-piece" aria-hidden="true"><use href="#piece"/></svg>
+    </div>
+    <div class="carte">
+      <h3>{{contact.poste_titre}}</h3>
+      <ul class="points">{{#contact.poste}}<li>{{.}}</li>{{/contact.poste}}</ul>
+      <p class="actions"><a class="bouton" href="{{base}}cv/CV-Patrick-Capurro.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cv"/></svg><span>{{contact.cv}}</span></a><a class="bouton trait" href="https://github.com/pcapurro"><svg class="logo" aria-hidden="true"><use href="#l-github"/></svg><span>{{contact.github}}</span></a></p>
+      {{#multilingue}}<nav class="langues" aria-label="{{nav.langues}}">{{#alternatives}}<a href="{{lien}}" hreflang="{{code}}" lang="{{code}}">{{nom_langue}}</a>{{/alternatives}}</nav>{{/multilingue}}
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="{{base}}js/site.js" defer></script>
+</body>
+</html>
