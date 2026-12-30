@@ -1,14 +1,14 @@
-# Site CV de Patrick Capurro
+# Patrick Capurro's online CV
 
-Développeur logiciel junior, spécialisé en C/C++. Ce site complète le CV en montrant les projets et l'expérience plus en détail.
+I'm a software developer, and this website is my online CV: it presents my background, my projects and my skills, and lets you get in touch with me.
 
-**[Voir le site](https://pcapurro.github.io/website-cv/)**
+**[Visit the website](https://pcapurro.github.io/website-cv/?lang=en)**
 
-## Crédits
+## Credits
 
-- **Police** : [Geologica](https://github.com/monokromskriftforlag/geologisk), de Sindre Bremnes et Frode Helland (Monokrom), [SIL OFL 1.1](fonts/OFL-Geologica.txt)
-- **Pièces d'échecs des captures** : [Cburnett](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-- **Logo de la Fondation SCP** : [far2](https://commons.wikimedia.org/wiki/File:SCP_Foundation_(emblem).svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), couleurs adaptées
-- **Logos des technologies** : [Devicon](https://devicon.dev/) (MIT) et [Simple Icons](https://simpleicons.org/) (CC0)
+- **Font**: [Geologica](https://github.com/monokromskriftforlag/geologisk) by Sindre Bremnes and Frode Helland (Monokrom), [SIL OFL 1.1](fonts/OFL-Geologica.txt)
+- **Chess pieces in the screenshots**: [Cburnett](https://commons.wikimedia.org/wiki/File:Chess_nlt45.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- **SCP Foundation logo**: [far2](https://commons.wikimedia.org/wiki/File:SCP_Foundation_(emblem).svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), colours adapted
+- **Technology logos**: [Devicon](https://devicon.dev/) (MIT) and [Simple Icons](https://simpleicons.org/) (CC0)
 
-Les marques et logos appartiennent à leurs propriétaires respectifs.
+All trademarks and logos belong to their respective owners.
