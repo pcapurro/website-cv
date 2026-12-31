@@ -12,6 +12,21 @@
   const etroit = matchMedia('(max-width: 900px)');
   let rang = -1;
 
+  // Sur téléphone, les barres du navigateur se replient pendant le défilement et l'écran change de hauteur (Firefox iOS).
+  // La mise en page garde la plus petite hauteur vue ; elle n'est recalculée que si la largeur change (rotation).
+  const tactile = matchMedia('(pointer: coarse)');
+  let largeur = 0, hauteur = 0;
+  const caler = () => {
+    const l = racine.clientWidth, h = innerHeight;
+    if (tactile.matches && l === largeur && (h >= hauteur || visualViewport?.scale > 1.05)) return;
+    largeur = l; hauteur = h;
+    racine.style.setProperty('--vh', `${h / 100}px`);
+    racine.style.setProperty('--bas', getComputedStyle(document.body).paddingBottom);
+    racine.classList.toggle('court', h <= 760);
+  };
+  caler();
+  addEventListener('resize', caler);
+
   // À chaque changement d'étape, le repère du menu devient une autre pièce. Le logo et la page Contact gardent la leur.
   const pieces = [...document.querySelectorAll('.choix')].map(s => `#${s.id}`);
   let piece = document.querySelector('#piece use').getAttribute('href');
@@ -94,6 +109,9 @@
     const pas = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (pas) { e.preventDefault(); avancer(pas); }
   });
+
+  // Safari et Firefox iOS n'appliquent :active que si la page écoute le toucher.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 
   // Tactile : glisser vers la gauche ou la droite change d'étape.
   let doigt = null;
