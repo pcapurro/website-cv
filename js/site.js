@@ -10,7 +10,7 @@
   const cases = [...document.querySelectorAll('.menu a')];
   const pion = document.querySelector('.pion');
   const etroit = matchMedia('(max-width: 900px)');
-  let rang = -1;
+  let rang = -1, passage = 0;
 
   // Sur téléphone, les barres du navigateur se replient pendant le défilement et l'écran change de hauteur (Firefox iOS).
   // La mise en page garde la plus petite hauteur vue ; elle n'est recalculée que si la largeur change (rotation).
@@ -40,7 +40,7 @@
   const placerPion = () => {
     const a = cases[rang], c = etroit.matches ? a.querySelector('.signe') : a;
     const r = c.getBoundingClientRect(), n = pion.parentElement.getBoundingClientRect();
-    Object.assign(pion.style, { left: `${r.left - n.left}px`, top: `${r.top - n.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    Object.assign(pion.style, { transform: `translate(${r.left - n.left}px,${r.top - n.top}px)`, width: `${r.width}px`, height: `${r.height}px` });
   };
 
   const montrer = () => {
@@ -48,7 +48,26 @@
     // Une adresse hors des étapes (#contenu, le lien d'évitement) ne change rien ; à l'ouverture, elle mène à l'accueil.
     const etape = cible.closest('.etape') ?? (rang < 0 ? etapes[0] : null);
     if (!etape) return;
-    const nouveau = etapes.indexOf(etape), change = nouveau !== rang;
+    const nouveau = etapes.indexOf(etape), change = nouveau !== rang, premier = rang < 0, tour = ++passage;
+
+    // Le menu répond d'abord ; la page change deux images plus tard, une fois le glissement du repère lancé.
+    if (change) {
+      racine.style.setProperty('--sens', nouveau > rang ? 1 : -1);
+      rang = nouveau;
+      cases.forEach((a, i) => (i === rang ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+      placerPion();
+      if (!premier) {
+        changerPiece();
+        if (!calme.matches) pion.firstElementChild.animate(
+          [{ transform: 'none' }, { transform: 'translateY(-35%) scale(1.2) rotate(8deg)' }, { transform: 'none' }],
+          { duration: 350, easing: 'ease-in-out' });
+      }
+    }
+    const suite = () => { if (tour === passage) afficher(cible, etape, change, premier); };
+    if (change && !premier) requestAnimationFrame(() => requestAnimationFrame(suite)); else suite();
+  };
+
+  const afficher = (cible, etape, change, premier) => {
     // La page Projets a deux volets : sans précision dans l'adresse, le dernier consulté reste affiché.
     const volets = [...etape.querySelectorAll('.volet')];
     const volet = cible.closest('.volet') ?? volets.find(v => !v.hidden) ?? etape;
@@ -60,7 +79,6 @@
     vues.forEach(v => { v.hidden = v !== vue; });
     for (const p of etape.querySelectorAll('[data-volet]')) p.hidden = p.dataset.volet !== volet.id;
     for (const a of etape.querySelectorAll('.genres a')) a.hash === `#${volet.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    cases.forEach((a, i) => (i === nouveau ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
     for (const a of volet.querySelectorAll('.liste a')) {
       if (a.hash === `#${vue.id}`) {
         a.setAttribute('aria-current', 'true');
@@ -72,17 +90,7 @@
 
     if (change) {
       scrollTo(0, 0);
-      const premier = rang < 0;
-      racine.style.setProperty('--sens', nouveau > rang ? 1 : -1);
-      rang = nouveau;
-      placerPion();
-      if (!premier) {
-        changerPiece();
-        etape.focus({ preventScroll: true });
-        if (!calme.matches) pion.firstElementChild.animate(
-          [{ transform: 'none' }, { transform: 'translateY(-35%) scale(1.2) rotate(8deg)' }, { transform: 'none' }],
-          { duration: 420, easing: 'ease-in-out' });
-      }
+      if (!premier) etape.focus({ preventScroll: true });
     }
   };
 
